@@ -1,0 +1,269 @@
+﻿번호	구분	역할분류	작업 분류	작업	기능상세	산출물/비고
+ANL-001	기획 및 분석	공통	요구사항	제품 방향 확정	6개 분리 라이브러리 제공이 아니라 단일 `Contexta` 제품 제공으로 방향을 고정한다.	통합 방향 합의
+ANL-002	기획 및 분석	공통	요구사항	범위 경계 확정	core 범위를 local-first capture, store, query, report로 한정하고 비범위를 분리한다.	범위 정의 메모
+ANL-003	기획 및 분석	공통	분석	원천 문서 수집	Spine, Scribe, Ledger, Stream, Vault, Prism의 전략 문서와 레퍼런스 문서를 인벤토리화한다.	원천 문서 목록
+ANL-004	기획 및 분석	공통	요구사항	요구사항 정의서 초안 작성	기능, 운영, 보안, 호환, 복구 요구사항을 정리한다.	01_요구사항정의서.tsv
+ANL-005	기획 및 분석	공통	요구사항	요구사항 추적 열 반영	요구사항 수정 이력을 누적 기록할 수 있도록 추적 열을 설계한다.	01_요구사항정의서.tsv 개정
+ANL-006	기획 및 분석	공통	용어	용어 사전 초안 작성	공통 개념과 제품 용어를 정의한다.	02_용어사전.tsv
+ANL-007	기획 및 분석	공통	용어	용어 사전 확장	각 모듈 문서 기준으로 contract, store, report, recovery 용어를 보강한다.	02_용어사전.tsv 개정
+ANL-008	기획 및 분석	공통	프로세스	업무흐름도 작성	텍스트형 BPMN 기준으로 상위 프로세스와 예외 흐름을 정리한다.	03_업무흐름도_BPMN.md
+ANL-009	기획 및 분석	공통	개발 규칙	코드 컨벤션 작성	Python, ruff, pytest 기준의 구현 규칙을 정의한다.	04_코드컨벤션.md
+ANL-010	기획 및 분석	공통	아키텍처	시스템 정의서 작성	시스템 경계, 내부 모듈, plane, 저장소 구조를 정리한다.	05_시스템정의서.md
+ANL-011	기획 및 분석	공통	인터페이스	대표 인터페이스 명세 작성	Python API, CLI, HTTP/UI의 대표 contract를 정리한다.	06_인터페이스명세서.md 초안
+ANL-012	기획 및 분석	공통	인터페이스	원천 인터페이스 인벤토리 보강	개별 라이브러리 레퍼런스의 공개 surface를 통합 명세에 반영한다.	06_인터페이스명세서.md 개정
+ANL-013	기획 및 분석	공통	계획	WBS 초안 작성	상위 단계 중심의 초안 WBS를 작성한다.	07_WBS.tsv 초안
+ANL-014	기획 및 분석	공통	계획	WBS 세분화	WBS를 실행 단위 수준으로 다시 쪼갠다.	07_WBS.tsv 개정
+ANL-015	기획 및 분석	공통	운영 기준	문서 기준선 확정	UnifiedDocs 폴더를 source of truth로 고정한다.	문서 운영 기준
+ANL-016	기획 및 분석	공통	역할 정의	모듈 책임 분담	Contract, Capture, Metadata, Record, Artifact, Interpretation, Recovery의 책임을 정의한다.	R&R 표
+DES-001	설계	Architecture	패키지	최상위 패키지 구조 설계	`src/contexta/` 하위 모듈 구조를 확정한다.	패키지 구조안
+DES-002	설계	Architecture	패키지	공개 namespace 설계	루트 import surface와 public sub-namespace를 정의한다.	public namespace 목록
+DES-003	설계	Architecture	모듈 경계	내부 plane 경계 설계	Contract, Capture, Metadata, Record, Artifact, Interpretation, Recovery 경계를 문서화한다.	모듈 경계표
+DES-004	설계	Architecture	공통 모델	error/result taxonomy 설계	공통 예외와 결과 객체의 계층 구조를 정의한다.	common error/result 설계
+DES-005	설계	Config	설정	Root config 구조 설계	단일 config object의 루트 필드와 하위 설정 묶음을 정의한다.	config schema
+DES-006	설계	Config	설정	profile 구조 설계	local, test, compatibility profile 구조를 정의한다.	config profile 설계
+DES-007	설계	Config	설정	env override 규칙 설계	환경변수와 파일 설정의 우선순위를 정의한다.	env override 규칙
+DES-008	설계	Contract	식별자	StableRef grammar 설계	project, run, stage, op, record, artifact ref 형식을 확정한다.	ref grammar
+DES-009	설계	Contract	확장	extension namespace 정책 설계	namespace ownership과 custom field 규칙을 정의한다.	extension 정책
+DES-010	설계	Contract	모델	context model 설계	Project, Run, Stage, Operation, Environment 모델을 확정한다.	context model 설계
+DES-011	설계	Contract	모델	record model 설계	RecordEnvelope, event, metric, span, degraded marker 모델을 확정한다.	record model 설계
+DES-012	설계	Contract	모델	artifact/lineage model 설계	ArtifactManifest, LineageEdge, ProvenanceRecord 모델을 확정한다.	artifact/lineage 설계
+DES-013	설계	Contract	검증	validation rule 설계	필수 필드, enum, completeness, time validation 규칙을 정한다.	validation 규칙표
+DES-014	설계	Contract	직렬화	serialization rule 설계	payload, json, compatibility read 규칙을 정한다.	serialization 규칙
+DES-015	설계	Contract	호환성	compatibility read 설계	legacy payload를 canonical model로 읽는 규칙을 정의한다.	compat read 설계
+DES-016	설계	Capture	런타임	session lifecycle 설계	RuntimeSession 상태 전이와 active scope stack 동작을 정의한다.	runtime lifecycle 설계
+DES-017	설계	Capture	런타임	scope 설계	RunScope, StageScope, OperationScope의 메서드와 상태를 정의한다.	scope 설계서
+DES-018	설계	Capture	입력	batch emission 설계	EventEmission, MetricEmission 등 batch 입력 모델을 설계한다.	batch input 설계
+DES-019	설계	Capture	분배	dispatch 설계	sink dispatch, degraded, outbox, retry 흐름을 정의한다.	dispatch 설계
+DES-020	설계	Metadata	저장소	metadata store schema 설계	project, run, stage, relation, provenance 저장 구조를 설계한다.	metadata schema
+DES-021	설계	Metadata	저장소	repository contract 설계	projects, runs, stages, environments, relations, provenance repository 계약을 정의한다.	repository contract
+DES-022	설계	Metadata	무결성	integrity/repair 설계	무결성 검사와 repair plan 생성 규칙을 정의한다.	integrity 설계
+DES-023	설계	Metadata	마이그레이션	migration 설계	schema version, migration step, dry-run 동작을 정의한다.	migration 설계
+DES-024	설계	Record	저장소	record layout 설계	segments, indexes, replay cursor, durability 규칙을 정의한다.	record layout 설계
+DES-025	설계	Record	저장소	append semantics 설계	append_many, reject, accepted receipt 구조를 정의한다.	append semantics
+DES-026	설계	Record	저장소	replay semantics 설계	strict/tolerant replay와 known gaps 규칙을 정의한다.	replay semantics
+DES-027	설계	Record	무결성	repair semantics 설계	index rebuild와 truncated tail repair 동작을 정의한다.	record repair 설계
+DES-028	설계	Artifact	저장소	artifact store layout 설계	objects, bindings, staging, exports, history 구조를 정의한다.	artifact layout 설계
+DES-029	설계	Artifact	저장소	ingest mode 설계	copy, move, adopt, staged ingest 동작을 정의한다.	ingest mode 설계
+DES-030	설계	Artifact	검증	verification/quarantine 설계	verify, verify-all, quarantine 규칙을 정의한다.	artifact verification 설계
+DES-031	설계	Artifact	운영	export/import/retention 설계	export package, import conflict policy, retention 계획 규칙을 정한다.	artifact 운영 설계
+DES-032	설계	Interpretation	조회	composite repository 설계	metadata, record, artifact를 합성하는 read boundary를 정의한다.	composite repository 설계
+DES-033	설계	Interpretation	조회	query service 설계	run listing, snapshot, artifact origin query를 정의한다.	query service 설계
+DES-034	설계	Interpretation	분석	compare/diagnostics 설계	run compare, diagnostics, completeness note 구조를 정의한다.	compare/diagnostics 설계
+DES-035	설계	Interpretation	분석	trend/aggregate/anomaly 설계	trend, aggregate, baseline, anomaly detection 구조를 정의한다.	trend/anomaly 설계
+DES-036	설계	Interpretation	리포트	report document/bundle 설계	ReportDocument와 report bundle artifact 구조를 정의한다.	report 설계
+DES-037	설계	Surface	CLI	CLI namespace 설계	`contexta` 하위 명령과 그룹 구조를 정의한다.	CLI command tree
+DES-038	설계	Surface	HTTP	HTTP JSON API 설계	JSON endpoint, parameter, status code, payload shape를 정리한다.	HTTP JSON 설계
+DES-039	설계	Surface	UI	HTML UI 설계	run list/detail, compare, trend, diagnostics page 구조를 정의한다.	HTML UI 설계
+DES-040	설계	Recovery	복구	outbox/replay/backup 설계	recovery service, backup, restore, import-legacy 흐름을 정의한다.	recovery 운영 설계
+DES-041	설계	Compat	호환성	deprecation 정책 설계	구 package 유지 범위, shim 범위, 제거 순서를 정한다.	deprecation 정책
+DES-042	설계	QA	테스트	테스트 전략 설계	unit, contract, e2e, migration, surface test 전략을 정의한다.	테스트 전략서
+IMP-001	구현	Architecture	스캐폴딩	루트 패키지 생성	`src/contexta/__init__.py`를 생성하고 루트 export 틀을 잡는다.	src/contexta/__init__.py
+IMP-002	구현	Architecture	스캐폴딩	공통 하위 패키지 생성	`api`, `config`, `contract`, `capture`, `runtime`, `store`, `interpretation`, `recovery`, `compat`, `surfaces`, `common` 디렉터리를 만든다.	디렉터리 스캐폴딩
+IMP-003	구현	Architecture	스캐폴딩	`store` 하위 패키지 생성	`metadata`, `records`, `artifacts` 하위 패키지와 `__init__`를 만든다.	store/* 패키지
+IMP-004	구현	Architecture	스캐폴딩	`surfaces` 하위 패키지 생성	`cli`, `http`, `html`, `notebook` 하위 패키지를 만든다.	surfaces/* 패키지
+IMP-005	구현	Common	공통	error base 구현	제품 공통 base exception과 phase별 하위 예외를 정의한다.	common/errors.py
+IMP-006	구현	Common	공통	result base 구현	성공, degraded, failure를 표현하는 공통 result 모델을 만든다.	common/results.py
+IMP-007	구현	Common	공통	time utility 구현	ISO-8601 normalize와 timestamp helper를 구현한다.	common/time.py
+IMP-008	구현	Common	공통	I/O utility 구현	path, file, json helper를 구현한다.	common/io.py
+IMP-009	구현	Config	설정	UnifiedConfig 모델 구현	root config dataclass와 하위 config 참조 구조를 만든다.	config/models.py
+IMP-010	구현	Config	설정	profile loader 구현	file/profile 기반 config loader를 구현한다.	config/loader.py
+IMP-011	구현	Config	설정	env override 구현	환경변수 override 해석 로직을 구현한다.	config/env.py
+IMP-012	구현	Config	설정	bootstrap helper 구현	local/test/compat bootstrap helper를 구현한다.	config/bootstrap.py
+IMP-013	구현	Contract	코어	StableRef 구현	kind/value validation, parse, str, to_dict를 구현한다.	contract/refs.py
+IMP-014	구현	Contract	코어	extension field set 구현	ExtensionFieldSet과 read-only field handling을 구현한다.	contract/extensions.py
+IMP-015	구현	Contract	코어	extension registry 구현	namespace 등록과 owner lookup 기능을 구현한다.	contract/registry.py
+IMP-016	구현	Contract	모델	context model 구현 1	Project 모델을 구현한다.	contract/models/context.py
+IMP-017	구현	Contract	모델	context model 구현 2	Run 모델을 구현한다.	contract/models/context.py
+IMP-018	구현	Contract	모델	context model 구현 3	StageExecution 모델을 구현한다.	contract/models/context.py
+IMP-019	구현	Contract	모델	context model 구현 4	OperationContext 모델을 구현한다.	contract/models/context.py
+IMP-020	구현	Contract	모델	context model 구현 5	EnvironmentSnapshot 모델을 구현한다.	contract/models/context.py
+IMP-021	구현	Contract	모델	record model 구현 1	RecordEnvelope 모델을 구현한다.	contract/models/records.py
+IMP-022	구현	Contract	모델	record model 구현 2	StructuredEventPayload와 StructuredEventRecord를 구현한다.	contract/models/records.py
+IMP-023	구현	Contract	모델	record model 구현 3	MetricPayload와 MetricRecord를 구현한다.	contract/models/records.py
+IMP-024	구현	Contract	모델	record model 구현 4	TraceSpanPayload와 TraceSpanRecord를 구현한다.	contract/models/records.py
+IMP-025	구현	Contract	모델	record model 구현 5	Degraded marker와 completeness helper model을 구현한다.	contract/models/records.py
+IMP-026	구현	Contract	모델	artifact/lineage model 구현 1	ArtifactManifest 모델을 구현한다.	contract/models/artifacts.py
+IMP-027	구현	Contract	모델	artifact/lineage model 구현 2	LineageEdge 모델을 구현한다.	contract/models/lineage.py
+IMP-028	구현	Contract	모델	artifact/lineage model 구현 3	ProvenanceRecord 모델을 구현한다.	contract/models/lineage.py
+IMP-029	구현	Contract	검증	validation issue/report 구현	ValidationIssue와 ValidationReport 모델을 구현한다.	contract/validation/report.py
+IMP-030	구현	Contract	검증	context validator 구현	project, run, stage, operation, environment validator를 구현한다.	contract/validation/core.py
+IMP-031	구현	Contract	검증	record validator 구현	event, metric, span, degraded validator를 구현한다.	contract/validation/core.py
+IMP-032	구현	Contract	검증	artifact/lineage validator 구현	artifact, lineage, provenance validator를 구현한다.	contract/validation/core.py
+IMP-033	구현	Contract	직렬화	payload serializer 구현	`to_payload`를 구현한다.	contract/serialization/canonical.py
+IMP-034	구현	Contract	직렬화	json serializer 구현	`to_json`를 구현한다.	contract/serialization/canonical.py
+IMP-035	구현	Contract	직렬화	deserializer 구현	각 canonical model의 deserialize 함수를 구현한다.	contract/serialization/canonical.py
+IMP-036	구현	Contract	호환성	compat result 모델 구현	CompatibilityNote와 CompatibilityResult를 구현한다.	compat/contract/types.py
+IMP-037	구현	Contract	호환성	compat reader 구현	legacy payload를 canonical model로 읽는 read_compat 함수를 구현한다.	compat/contract/reader.py
+IMP-038	구현	Contract	호환성	compat spec 구현	호환 규칙 registry를 구현한다.	compat/contract/registry.py
+IMP-039	구현	Contract	공개면	root export 정리	contract 관련 public export를 `contexta.contract`에 연결한다.	contract/__init__.py
+IMP-040	구현	Runtime	런타임	RuntimeSession 구현	active scope stack과 session state를 구현한다.	runtime/session.py
+IMP-041	구현	Runtime	런타임	scope base 구현	BaseScope와 close 보호 로직을 구현한다.	runtime/scopes.py
+IMP-042	구현	Runtime	런타임	run scope 구현	RunScope의 context manager와 `stage()`를 구현한다.	runtime/scopes.py
+IMP-043	구현	Runtime	런타임	stage scope 구현	StageScope의 context manager와 `operation()`을 구현한다.	runtime/scopes.py
+IMP-044	구현	Runtime	런타임	operation scope 구현	OperationScope의 context manager를 구현한다.	runtime/scopes.py
+IMP-045	구현	Capture	입력	EventEmission 모델 구현	event batch 입력 모델을 구현한다.	capture/models.py
+IMP-046	구현	Capture	입력	MetricEmission 모델 구현	metric batch 입력 모델을 구현한다.	capture/models.py
+IMP-047	구현	Capture	결과	CaptureResult 연결 구현	common result와 capture result를 연결한다.	capture/results.py
+IMP-048	구현	Capture	서비스	event service 구현	현재 context에 event를 기록하는 service를 구현한다.	capture/events.py
+IMP-049	구현	Capture	서비스	metric service 구현	현재 context에 metric을 기록하는 service를 구현한다.	capture/metrics.py
+IMP-050	구현	Capture	서비스	span service 구현	현재 context에 span을 기록하는 service를 구현한다.	capture/traces.py
+IMP-051	구현	Capture	서비스	artifact registration service 구현	artifact manifest 생성과 write request 생성을 구현한다.	capture/artifacts.py
+IMP-052	구현	Capture	분배	sink protocol 구현	Sink 인터페이스와 dispatch contract를 구현한다.	capture/sinks/protocol.py
+IMP-053	구현	Capture	분배	in-memory sink 구현	개발/테스트용 memory sink를 구현한다.	capture/sinks/memory.py
+IMP-054	구현	Capture	분배	local file sink 구현	local jsonl/debug sink를 구현한다.	capture/sinks/local.py
+IMP-055	구현	Capture	분배	composite sink 구현	복수 sink fan-out 동작을 구현한다.	capture/sinks/composite.py
+IMP-056	구현	Capture	분배	dispatch engine 구현	dispatch 결과 취합과 degraded handling을 구현한다.	capture/dispatch.py
+IMP-057	구현	API	Public API	통합 facade 생성자 구현	`Contexta(...)`와 기본 bootstrap을 구현한다.	api/client.py
+IMP-058	구현	API	Public API	facade lifecycle 메서드 연결	`run`, `current_run`, `current_stage`, `current_operation`을 facade에 연결한다.	api/client.py
+IMP-059	구현	API	Public API	facade capture 메서드 연결	`event`, `emit_events`, `metric`, `emit_metrics`, `span`을 facade에 연결한다.	api/client.py
+IMP-060	구현	API	Public API	facade artifact 메서드 연결	`register_artifact`와 관련 helper를 facade에 연결한다.	api/client.py
+IMP-061	구현	Metadata	설정	metadata config 구현	metadata store용 config 모델을 구현한다.	store/metadata/config.py
+IMP-062	구현	Metadata	저장소	core store 구현	metadata store bootstrap과 backend 연결 코드를 구현한다.	store/metadata/store.py
+IMP-063	구현	Metadata	저장소	project repository 구현	project put/get/find/exists/list를 구현한다.	store/metadata/repositories/projects.py
+IMP-064	구현	Metadata	저장소	run repository 구현	run put/get/find/exists/list를 구현한다.	store/metadata/repositories/runs.py
+IMP-065	구현	Metadata	저장소	stage repository 구현	stage put/get/find/exists/list를 구현한다.	store/metadata/repositories/stages.py
+IMP-066	구현	Metadata	저장소	environment repository 구현	environment put/get/find/exists/list를 구현한다.	store/metadata/repositories/environments.py
+IMP-067	구현	Metadata	저장소	relation repository 구현	relation put/get/find/exists/list를 구현한다.	store/metadata/repositories/relations.py
+IMP-068	구현	Metadata	저장소	provenance repository 구현	provenance put/get/find/exists/list를 구현한다.	store/metadata/repositories/provenance.py
+IMP-069	구현	Metadata	어댑터	sql adapter 구현	inspection용 SQL adapter를 구현한다.	store/metadata/adapters/sql.py
+IMP-070	구현	Metadata	어댑터	frame adapter 구현	DataFrame export adapter hook를 구현한다.	store/metadata/adapters/frame.py
+IMP-071	구현	Metadata	무결성	integrity report 구현	IntegrityIssue, IntegrityReport 모델과 scan 로직을 구현한다.	store/metadata/integrity/report.py
+IMP-072	구현	Metadata	무결성	repair planner 구현	RepairCandidate, RepairPlan, RepairPreview 생성 로직을 구현한다.	store/metadata/integrity/repair.py
+IMP-073	구현	Metadata	마이그레이션	migration step 구현	MigrationStep, MigrationPlan, MigrationResult 모델을 구현한다.	store/metadata/migrations/models.py
+IMP-074	구현	Metadata	마이그레이션	migration runner 구현	dry-run과 실제 migrate 동작을 구현한다.	store/metadata/migrations/runner.py
+IMP-075	구현	Metadata	스냅샷	run snapshot builder 구현	RunSnapshot 조립과 lineage-ready projection을 구현한다.	store/metadata/snapshots.py
+IMP-076	구현	Record	설정	record config 구현	StoreConfig, DurabilityMode, LayoutMode를 구현한다.	store/records/config.py
+IMP-077	구현	Record	모델	append/replay result 구현	AppendReceipt, AppendResult, ReplayMode, ReplayResult를 구현한다.	store/records/models.py
+IMP-078	구현	Record	모델	filter/record model 구현	ScanFilter, StoredRecord, IntegrityState를 구현한다.	store/records/models.py
+IMP-079	구현	Record	저장	append core 구현	`append(record)`와 validation 연동을 구현한다.	store/records/write.py
+IMP-080	구현	Record	저장	append_many 구현	부분 수용, 부분 거부가 가능한 batch append를 구현한다.	store/records/write.py
+IMP-081	구현	Record	읽기	scan 구현	순차 scan과 filter 적용을 구현한다.	store/records/read.py
+IMP-082	구현	Record	읽기	replay 구현	strict/tolerant replay와 known gaps 계산을 구현한다.	store/records/replay.py
+IMP-083	구현	Record	읽기	iter_replay 구현	streaming replay iterator를 구현한다.	store/records/replay.py
+IMP-084	구현	Record	운영	export_jsonl 구현	replay 기반 JSONL export를 구현한다.	store/records/export.py
+IMP-085	구현	Record	무결성	integrity report 구현	record store integrity scan을 구현한다.	store/records/integrity.py
+IMP-086	구현	Record	복구	rebuild indexes 구현	index rebuild 로직을 구현한다.	store/records/repair.py
+IMP-087	구현	Record	복구	repair truncated tails 구현	truncated tail repair 로직을 구현한다.	store/records/repair.py
+IMP-088	구현	Artifact	설정	artifact config 구현	VaultConfig, VerificationMode, IngestMode를 구현한다.	store/artifacts/config.py
+IMP-089	구현	Artifact	모델	binding/handle/result 모델 구현	ArtifactBinding, ArtifactHandle, ArtifactPutReceipt 등을 구현한다.	store/artifacts/models.py
+IMP-090	구현	Artifact	모델	verification/export/import 모델 구현	VerificationReport, ExportReceipt, ImportReceipt, StoreSummary를 구현한다.	store/artifacts/models.py
+IMP-091	구현	Artifact	저장	put_artifact 구현	file source 기반 artifact 저장을 구현한다.	store/artifacts/write.py
+IMP-092	구현	Artifact	저장	put_artifact_from_stream 구현	stream 기반 저장을 구현한다.	store/artifacts/write.py
+IMP-093	구현	Artifact	저장	bind_artifact 구현	vault 내부 body 경로와 manifest binding을 구현한다.	store/artifacts/write.py
+IMP-094	구현	Artifact	저장	staged ingest session 구현	begin/write/commit/abort staged ingest를 구현한다.	store/artifacts/ingest.py
+IMP-095	구현	Artifact	읽기	get/open/read helper 구현	get_artifact, open_artifact, read_artifact_bytes를 구현한다.	store/artifacts/read.py
+IMP-096	구현	Artifact	읽기	chunk/read/list helper 구현	iter_artifact_chunks, artifact_exists, list_refs를 구현한다.	store/artifacts/read.py
+IMP-097	구현	Artifact	검증	verify_artifact 구현	hash/size verification과 verification history 작성을 구현한다.	store/artifacts/verify.py
+IMP-098	구현	Artifact	검증	verify_all/inspect 구현	store summary와 전체 sweep 검증을 구현한다.	store/artifacts/verify.py
+IMP-099	구현	Artifact	복구	repair/quarantine 구현	repair plan, quarantine_bound_artifact, quarantine_orphan_body를 구현한다.	store/artifacts/repair.py
+IMP-100	구현	Artifact	복구	cleanup/migration 구현	remove_abandoned_staging, plan_migration, migrate_bindings를 구현한다.	store/artifacts/repair.py
+IMP-101	구현	Artifact	운영	export_artifact 구현	self-describing export package 생성을 구현한다.	store/artifacts/export.py
+IMP-102	구현	Artifact	운영	import_artifact 구현	single artifact import와 conflict policy를 구현한다.	store/artifacts/importing.py
+IMP-103	구현	Artifact	운영	import_export_package 구현	export package import를 구현한다.	store/artifacts/importing.py
+IMP-104	구현	Artifact	운영	retention plan 구현	refs_to_keep 기반 retention planning을 구현한다.	store/artifacts/retention.py
+IMP-105	구현	Interpretation	경계	repository protocol 구현	ObservabilityRepository와 reader protocol을 구현한다.	interpretation/protocols.py
+IMP-106	구현	Interpretation	경계	composite repository 구현	metadata, record, artifact를 조합하는 repository를 구현한다.	interpretation/repositories/composite.py
+IMP-107	구현	Interpretation	조회	query filter 구현	RunListQuery, TimeRange, MetricCondition을 구현한다.	interpretation/query/filters.py
+IMP-108	구현	Interpretation	조회	query result model 구현	RunRecord, StageRecord, ArtifactRecord, RunSnapshot 등을 구현한다.	interpretation/query/models.py
+IMP-109	구현	Interpretation	조회	query service 구현 1	list_projects와 list_runs를 구현한다.	interpretation/query/service.py
+IMP-110	구현	Interpretation	조회	query service 구현 2	get_run_snapshot과 get_artifact_origin을 구현한다.	interpretation/query/service.py
+IMP-111	구현	Interpretation	비교	compare result model 구현	RunComparison, MultiRunComparison, ReportComparison 모델을 구현한다.	interpretation/compare/models.py
+IMP-112	구현	Interpretation	비교	compare service 구현 1	`compare_runs`를 구현한다.	interpretation/compare/service.py
+IMP-113	구현	Interpretation	비교	compare service 구현 2	`compare_multiple_runs`와 `select_best_run`를 구현한다.	interpretation/compare/service.py
+IMP-114	구현	Interpretation	비교	compare service 구현 3	report diff를 구현한다.	interpretation/compare/service.py
+IMP-115	구현	Interpretation	진단	diagnostics model 구현	DiagnosticsIssue와 DiagnosticsResult를 구현한다.	interpretation/diagnostics/models.py
+IMP-116	구현	Interpretation	진단	diagnostics service 구현	`diagnose_run`과 evidence link 조합을 구현한다.	interpretation/diagnostics/service.py
+IMP-117	구현	Interpretation	계보	lineage model 구현	LineageEdge와 LineageTraversal을 구현한다.	interpretation/lineage/models.py
+IMP-118	구현	Interpretation	계보	lineage service 구현	`traverse_lineage`와 provenance enrichment를 구현한다.	interpretation/lineage/service.py
+IMP-119	구현	Interpretation	분석	trend model 구현	MetricTrend, DurationTrend, StepSeries, ArtifactSizeTrend를 구현한다.	interpretation/trend/models.py
+IMP-120	구현	Interpretation	분석	trend service 구현	metric trend, step series, duration trend, artifact size trend를 구현한다.	interpretation/trend/service.py
+IMP-121	구현	Interpretation	집계	aggregation model 구현	MetricAggregate와 RunStatusDistribution을 구현한다.	interpretation/aggregation/models.py
+IMP-122	구현	Interpretation	집계	aggregation service 구현	aggregate_metric과 run_status_distribution을 구현한다.	interpretation/aggregation/service.py
+IMP-123	구현	Interpretation	이상치	anomaly model 구현	MetricBaseline과 AnomalyResult를 구현한다.	interpretation/anomaly/models.py
+IMP-124	구현	Interpretation	이상치	anomaly service 구현	compute_baseline, detect_anomalies, detect_anomalies_in_run을 구현한다.	interpretation/anomaly/service.py
+IMP-125	구현	Interpretation	알림	alert model 구현	AlertRule, AlertResult, AlertReport를 구현한다.	interpretation/alert/models.py
+IMP-126	구현	Interpretation	알림	alert service 구현	evaluate_alerts와 fleet evaluation을 구현한다.	interpretation/alert/service.py
+IMP-127	구현	Interpretation	재현성	provenance model 구현	ReproducibilityAudit와 EnvironmentDiff를 구현한다.	interpretation/provenance/models.py
+IMP-128	구현	Interpretation	재현성	provenance service 구현	audit_reproducibility와 compare_environments를 구현한다.	interpretation/provenance/service.py
+IMP-129	구현	Interpretation	리포트	report model 구현	ReportDocument와 ReportSection을 구현한다.	interpretation/reports/models.py
+IMP-130	구현	Interpretation	리포트	report builder 구현 1	build_snapshot_report와 build_run_report를 구현한다.	interpretation/reports/builder.py
+IMP-131	구현	Interpretation	리포트	report builder 구현 2	build_project_summary_report, build_trend_report를 구현한다.	interpretation/reports/builder.py
+IMP-132	구현	Interpretation	리포트	report builder 구현 3	build_alert_report와 build_multi_run_report를 구현한다.	interpretation/reports/builder.py
+IMP-133	구현	Interpretation	Public API	interpretation facade 연결	query, compare, diagnostics, lineage, trend, alert, report 메서드를 facade에 연결한다.	api/client.py
+IMP-134	구현	Surface	HTML	renderer 구현	run list/detail/comparison/trend HTML renderer를 구현한다.	surfaces/html/renderer.py
+IMP-135	구현	Surface	HTML	template 구현	HTML template와 공통 컴포넌트를 구현한다.	surfaces/html/templates.py
+IMP-136	구현	Surface	HTML	chart helper 구현	trend와 aggregate용 간단한 chart serializer를 구현한다.	surfaces/html/charts.py
+IMP-137	구현	Surface	Export	CSV export helper 구현	run list, comparison, trend, anomaly CSV export를 구현한다.	surfaces/export/csv.py
+IMP-138	구현	Surface	HTTP	serializer 구현	JSON/UI serializer를 구현한다.	surfaces/http/serializers.py
+IMP-139	구현	Surface	HTTP	server route 구현 1	`/projects`, `/runs`, `/runs/{run_id}` route를 구현한다.	surfaces/http/server.py
+IMP-140	구현	Surface	HTTP	server route 구현 2	diagnostics, lineage, report, anomalies, reproducibility route를 구현한다.	surfaces/http/server.py
+IMP-141	구현	Surface	HTTP	server route 구현 3	compare, compare/multi, metrics/trend, metrics/aggregate route를 구현한다.	surfaces/http/server.py
+IMP-142	구현	Surface	HTTP	server route 구현 4	alerts, search, UI route dispatch를 구현한다.	surfaces/http/server.py
+IMP-143	구현	Surface	HTTP	server bootstrap 구현	`serve`와 `make_server` export를 구현한다.	surfaces/http/__init__.py
+IMP-144	구현	Surface	CLI	parser bootstrap 구현	`contexta` parser와 공통 source resolution을 구현한다.	surfaces/cli/main.py
+IMP-145	구현	Surface	CLI	query command 구현	`runs`, `run show`, `lineage`, `search` command를 구현한다.	surfaces/cli/main.py
+IMP-146	구현	Surface	CLI	analysis command 구현	`compare`, `compare-multi`, `diagnostics`, `trend`, `aggregate`, `anomaly`, `alert` command를 구현한다.	surfaces/cli/main.py
+IMP-147	구현	Surface	CLI	report/export command 구현	`report snapshot`, `report compare`, `export html`, `export csv` command를 구현한다.	surfaces/cli/main.py
+IMP-148	구현	Surface	CLI	serve/provenance command 구현	`serve http`, `provenance audit`, `provenance diff` command를 구현한다.	surfaces/cli/main.py
+IMP-149`t援ы쁽`tSurface`tCLI`tartifact/maintenance command 援ы쁽`t`artifact register`, `backup create`, `restore apply`, `recover replay` command瑜?援ы쁽?쒕떎.`tsurfaces/cli/main.py
+IMP-150`t援ы쁽`tRecovery`t蹂듦뎄`trecovery result model 援ы쁽`tRecoveryResult, BackupResult, RestoreResult, replay-related result model??援ы쁽?쒕떎.`trecovery/models.py
+IMP-151	구현	Recovery	복구	outbox replay service 구현	replay queue 처리와 retry result 집계를 구현한다.	recovery/replay.py
+IMP-152	구현	Recovery	복구	backup service 구현	metadata, record, artifact plane snapshot backup을 구현한다.	recovery/backup.py
+IMP-153	구현	Recovery	복구	restore service 구현	backup 기반 restore와 integrity recheck를 구현한다.	recovery/restore.py
+IMP-154`t援ы쁽`tRecovery`t?꾪솚`tretired scope marker`tlegacy import service was retired before release alignment.`t(retired before release)
+IMP-155`t援ы쁽`tCompat`t?명솚??`tretired scope marker`tlegacy facade shim work was retired before release alignment.`t(retired before release)
+IMP-156`t援ы쁽`tCompat`t?명솚??`tretired scope marker`tcompat export and alias work was retired before release alignment.`t(retired before release)
+TST-001	검증	QA	단위 테스트	ref 테스트	StableRef parse, stringify, validation 테스트를 작성한다.	tests/contract/test_refs.py
+TST-002	검증	QA	단위 테스트	context model 테스트	Project, Run, Stage, Operation model 테스트를 작성한다.	tests/contract/test_context_models.py
+TST-003	검증	QA	단위 테스트	record model 테스트	event, metric, span, degraded model 테스트를 작성한다.	tests/contract/test_record_models.py
+TST-004	검증	QA	단위 테스트	artifact/lineage model 테스트	ArtifactManifest, LineageEdge, ProvenanceRecord 테스트를 작성한다.	tests/contract/test_artifact_models.py
+TST-005	검증	QA	단위 테스트	validation 테스트	validator success/failure 케이스를 작성한다.	tests/contract/test_validation.py
+TST-006`t寃利?QA`t?⑥쐞 ?뚯뒪??`tserialization ?뚯뒪??`tpayload/json serialize and canonical read tests are added.`ttests/contract/test_serialization.py
+TST-007	검증	QA	단위 테스트	runtime scope 테스트	RuntimeSession, RunScope, StageScope, OperationScope 동작을 검증한다.	tests/runtime/test_scopes.py
+TST-008	검증	QA	단위 테스트	capture event/metric 테스트	event, emit_events, metric, emit_metrics 테스트를 작성한다.	tests/capture/test_event_metric.py
+TST-009	검증	QA	단위 테스트	capture span/artifact 테스트	span과 register_artifact 테스트를 작성한다.	tests/capture/test_span_artifact.py
+TST-010	검증	QA	단위 테스트	metadata repository 테스트	project/run/stage/env/relation/provenance repository 테스트를 작성한다.	tests/store/metadata/test_repositories.py
+TST-011	검증	QA	단위 테스트	metadata integrity/migration 테스트	integrity scan, repair plan, migration runner 테스트를 작성한다.	tests/store/metadata/test_integrity_migration.py
+TST-012	검증	QA	단위 테스트	record append/read 테스트	append, append_many, scan, replay 테스트를 작성한다.	tests/store/records/test_append_replay.py
+TST-013	검증	QA	단위 테스트	record integrity/repair 테스트	integrity, rebuild, repair 테스트를 작성한다.	tests/store/records/test_integrity_repair.py
+TST-014	검증	QA	단위 테스트	artifact write/read 테스트	put, staged ingest, get/open/read/list 테스트를 작성한다.	tests/store/artifacts/test_write_read.py
+TST-015	검증	QA	단위 테스트	artifact verify/transfer 테스트	verify, verify-all, export/import, retention 테스트를 작성한다.	tests/store/artifacts/test_verify_transfer.py
+TST-016	검증	QA	단위 테스트	query/compare 테스트	list_runs, snapshot, compare, multi-compare 테스트를 작성한다.	tests/interpretation/test_query_compare.py
+TST-017	검증	QA	단위 테스트	diagnostics/lineage/provenance 테스트	diagnose, lineage, reproducibility, env diff 테스트를 작성한다.	tests/interpretation/test_diagnostics_lineage.py
+TST-018	검증	QA	단위 테스트	trend/aggregate/anomaly 테스트	trend, aggregate, baseline, anomaly 테스트를 작성한다.	tests/interpretation/test_trend_anomaly.py
+TST-019	검증	QA	단위 테스트	report/html/csv 테스트	report builder, HTML render, CSV export 테스트를 작성한다.	tests/interpretation/test_reports_surfaces.py
+TST-020	검증	QA	인터페이스 테스트	Python facade 테스트	통합 facade의 주요 public method smoke test를 작성한다.	tests/api/test_facade.py
+TST-021	검증	QA	인터페이스 테스트	CLI query/analysis 테스트	runs, compare, diagnostics, lineage, trend command를 검증한다.	tests/surfaces/test_cli_query.py
+TST-022	검증	QA	인터페이스 테스트	CLI maintenance 테스트	report, export, artifact, backup, restore, replay command를 검증한다.	tests/surfaces/test_cli_maintenance.py
+TST-023	검증	QA	인터페이스 테스트	HTTP JSON 테스트	JSON endpoint payload와 status code를 검증한다.	tests/surfaces/test_http_json.py
+TST-024	검증	QA	인터페이스 테스트	HTTP UI 테스트	UI route와 HTML error block을 검증한다.	tests/surfaces/test_http_ui.py
+TST-025	검증	QA	복구 테스트	outbox/replay 테스트	dispatch failure와 replay 복구를 검증한다.	tests/recovery/test_replay.py
+TST-026	검증	QA	복구 테스트	backup/restore 테스트	backup 생성, restore 적용, integrity 재검사를 검증한다.	tests/recovery/test_backup_restore.py
+TST-027	검증	QA	복구 테스트	retired scope marker	legacy import verification work was retired before release alignment.	(retired before release)
+TST-028	검증	QA	호환성 테스트	retired scope marker	compat shim verification work was retired before release alignment.	(retired before release)
+TST-029	검증	QA	E2E 테스트	capture to report 시나리오 테스트	run 시작부터 report bundle 생성까지 end-to-end를 검증한다.	tests/e2e/test_capture_to_report.py
+TST-030	검증	QA	E2E 테스트	retired scope marker	migration-to-query scenario was retired before release alignment.	(retired before release)
+MIG-001	전환	Compat	매핑	retired scope marker	legacy API migration table work was retired before release alignment.	(retired before release)
+MIG-002	전환	Compat	전환	retired scope marker	legacy CLI migration table work was retired before release alignment.	(retired before release)
+MIG-003	전환	Compat	전환	retired scope marker	legacy data-format migration table work was retired before release alignment.	(retired before release)
+MIG-004	전환	Recovery	검증	retired scope marker	legacy import dry-run work was retired before release alignment.	(retired before release)
+MIG-005	전환	Compat	정책	retired scope marker	legacy deprecation-warning work was retired before release alignment.	(retired before release)
+MIG-006	전환	Recovery	결과 검증	retired scope marker	legacy migration regression work was retired before release alignment.	(retired before release)
+DOC-001	문서화	공통	정보구조	공개/내부 문서 정보 구조 확정	`README.md`, `docs/`, `examples/`, `CONTRIBUTING.md`의 공개 문서 구조와 `OpsDoc/` 내부 문서 구조, 독자별 진입 경로, 경계 정책을 확정한다.	문서 IA
+DOC-002	문서화	공통	가이드	루트 README 작성	제품 소개, 설치, 5분 quickstart, 문서 맵을 단일 제품 기준으로 정리한다.	README.md
+DOC-003	문서화	공통	가이드	문서 허브와 사용자 가이드 인덱스 작성	`docs/index.md`와 `docs/user-guide/index.md`를 작성하고 초심자, 사용자, 운영자, 기여자별 탐색 경로를 정리한다.	docs/index.md + docs/user-guide/index.md
+DOC-004	문서화	공통	가이드	User Guide 코어 섹션 작성	`What Is Contexta`, key features, tools and surfaces, core concepts, installation/getting-started를 작성한다.	docs/user-guide core
+DOC-005	문서화	공통	가이드	User Guide 심화 섹션 작성	common workflows, advanced usage, testing guide를 작성하고 FAQ, reference, contribution 문서로 이어지는 링크를 정리한다.	docs/user-guide advanced
+DOC-006	문서화	공통	레퍼런스	API reference 작성	stable public Python namespace와 facade/sub-namespace contract를 canonical import 기준으로 정리한다.	docs/reference/api-reference.md
+DOC-007	문서화	공통	인터페이스	CLI reference 작성	canonical `contexta` CLI command tree를 정리한다.	docs/reference/cli-reference.md
+DOC-008	문서화	공통	레퍼런스	HTTP reference 작성	embedded HTTP JSON/HTML UI를 local-only thin delivery surface 기준으로 정리한다.	docs/reference/http-reference.md
+DOC-009	문서화	공통	예제	quickstart 예제 작성 및 검증	`README`와 User Guide getting-started에서 재사용 가능한 minimal `capture -> query -> report` 예제를 작성한다.	examples/quickstart
+DOC-010	문서화	공통	예제	recovery 예제 작성 및 검증	backup, restore, replay, artifact export/import 예제를 operator 관점으로 작성한다.	examples/recovery
+DOC-011	문서화	공통	운영 문서	운영/FAQ/기여 가이드 작성	operations guide, FAQ, `CONTRIBUTING.md`를 작성하고 stable, advanced, internal 경계를 문서 전반에 반영한다.	docs/operations.md + docs/faq.md + CONTRIBUTING.md
+DOC-012	문서화	공통	내부 문서	OpsDoc 구조와 정책 작성	`OpsDoc/`의 파일 구조, `.gitignore` 정책, public/OpsDoc 경계, 포함 금지 항목, 유지 규칙을 정리한다.	OpsDoc structure
+DOC-013	문서화	공통	내부 문서	UnifiedDocs 핵심 기준 OpsDoc 이관	프로토타입 이후에도 필요한 개발 기준을 `UnifiedDocs/`에서 추출해 `OpsDoc/` 범위로 재구성하고 retired artifact handling을 source map에 반영한다.	OpsDoc baseline
+DOC-014	문서화	공통	내부 문서	UnifiedDocs 제거 준비	공개 문서와 `OpsDoc/`으로 필요한 정보를 대체하고 obsolete legacy artifacts를 제거 또는 retired history로 처리한다.	UnifiedDocs retirement checklist
+REL-001	릴리스	공통	패키징	배포 설정 정리	pyproject, extras, console script, package data를 정리한다.	패키징 설정
+REL-002	릴리스	공통	검증	릴리스 후보 점검	ruff, tests, CLI smoke, HTTP smoke를 점검한다.	RC check list
+REL-003	릴리스	공통	배포	초기 통합 버전 배포	단일 `Contexta` 패키지를 릴리스한다.	릴리스 산출물
+REL-004	릴리스	공통	공지	릴리스 노트 작성	변경점과 user-visible removal/cleanup 사항을 release note로 공지한다.	release note

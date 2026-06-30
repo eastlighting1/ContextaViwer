@@ -1,0 +1,26 @@
+# ── 비공개: 외부에 공개하지 않을 작업/원본 파일 ─────────────
+# 발표 원본 PDF (배포 사이트에서도 제거됨)
+SCD2026_김동현_AIDLC.pdf
+
+# 내부 기획/전략 문서
+Contexta_Viewer_전략분석.md
+Contexta_Viewer_이해도개선전략.md
+
+# 산출물 원본 작업 폴더 (큐레이션 전 raw)
+TempDocs/
+
+# 에이전트/QA 내부 메모 및 스크린샷 (qa-source-slide.png = 발표 슬라이드 캡처)
+viewer/AGENTS.md
+viewer/design-qa.md
+viewer/qa-*.png
+
+# 임시 작업 폴더
+tmp/
+
+# ── 빌드/의존성/로그 ─────────────────────────────────────────
+node_modules/
+viewer/dist/
+*.log
+
+# ── 로컬 전용 설정 ───────────────────────────────────────────
+.claude/settings.local.json
